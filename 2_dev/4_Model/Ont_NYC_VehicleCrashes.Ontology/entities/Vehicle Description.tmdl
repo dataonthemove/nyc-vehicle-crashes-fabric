@@ -1,0 +1,46 @@
+/// One distinct combination of type, make, model year and registration state, shared by every Vehicle record that matches it. It does not identify a physical vehicle.
+entity 'Vehicle Description'
+	lineageTag: 70e7512d-3bc8-411b-ba43-8bdf3307f6f9
+	backingTable: dim_vehicle
+	keyProperty: vehicle_key
+
+	/// Warehouse key of the vehicle description.
+	property vehicle_key
+		dataType: int64
+		lineageTag: e7e9749f-0011-401f-a197-41dbb65970f1
+
+		backingConfiguration
+			valueColumn: dim_vehicle.vehicle_key
+
+	/// Type of vehicle as reported.
+	property 'Vehicle Type'
+		dataType: string
+		lineageTag: e751b734-7329-4d11-b897-271d3aa173cc
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Vehicle Type'
+
+	/// Make of vehicle as reported.
+	property 'Vehicle Make'
+		dataType: string
+		lineageTag: 389135e4-829c-4bab-9b69-5ac2f66fc912
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Vehicle Make'
+
+	/// Model year as reported. Contains implausible values.
+	property 'Vehicle Model Year'
+		dataType: int64
+		lineageTag: c945c276-457e-43a2-92bc-4395918f82f1
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Vehicle Model Year'
+
+	/// State where the vehicle is registered.
+	property 'Registration State'
+		dataType: string
+		lineageTag: 7b135229-a495-4a98-b257-dd107065b76f
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Registration State'
+

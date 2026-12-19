@@ -7,3 +7,12 @@ entityRelationship 'Vehicle Involved In Crash'
 	backingConfiguration
 		relationship: rel_vehicle_crash
 
+/// The vehicle has this description. Each vehicle record has one description; one description covers many vehicle records.
+entityRelationship 'Vehicle Described By Vehicle Description'
+	lineageTag: 835debbc-e92d-4793-b9e1-ec37c06f0a83
+	fromEntity: Vehicle
+	toEntity: 'Vehicle Description'
+
+	backingConfiguration
+		relationship: rel_vehicle_profile
+

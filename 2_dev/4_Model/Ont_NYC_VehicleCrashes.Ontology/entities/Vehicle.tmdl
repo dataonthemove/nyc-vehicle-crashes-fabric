@@ -20,39 +20,3 @@ entity Vehicle
 		backingConfiguration
 			valueColumn: fact_crash_vehicle.'Vehicle Occupants'
 
-	/// Type of vehicle as reported.
-	property 'Vehicle Type'
-		dataType: string
-		lineageTag: 73f81071-3fe1-562c-a953-cd53988552f2
-
-		backingConfiguration
-			valueColumn: dim_vehicle.'Vehicle Type'
-
-	/// Make of vehicle as reported.
-	property 'Vehicle Make'
-		dataType: string
-		lineageTag: 9f352975-d872-5258-b6d1-bddd3a376fa3
-
-		backingConfiguration
-			valueColumn: dim_vehicle.'Vehicle Make'
-
-	/// Model year as reported. Contains implausible values.
-	property 'Vehicle Model Year'
-		dataType: int64
-		lineageTag: 39fc027d-c3be-5dd3-b6db-e6d7eaf0f82f
-
-		backingConfiguration
-			valueColumn: dim_vehicle.'Vehicle Model Year'
-
-	/// State where the vehicle is registered.
-	property 'Registration State'
-		dataType: string
-		lineageTag: a4cb19c9-a137-527a-84db-eec43ece0af4
-
-		backingConfiguration
-			valueColumn: dim_vehicle.'Registration State'
-
-	additionalBackingTable
-		table: dim_vehicle
-		relationship: rel_vehicle_profile
-

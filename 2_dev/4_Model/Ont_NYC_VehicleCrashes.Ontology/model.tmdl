@@ -6,6 +6,7 @@ ref table dim_vehicle
 
 ref entity Crash
 ref entity Vehicle
+ref entity 'Vehicle Description'
 
 ref namespace default
 
