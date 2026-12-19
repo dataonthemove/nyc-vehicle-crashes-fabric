@@ -1,0 +1,40 @@
+table dim_location
+	lineageTag: b0c7e3c8-12a7-444b-86e0-7fdcc3fc6ade
+	sourceLineageTag: 1944405f-9ba2-4d80-8089-7aa8c73d4fcd
+
+	column location_key
+		dataType: int64
+		lineageTag: 11eff003-f0f1-4f3a-beab-87dd630a43fb
+		sourceLineageTag: 33b2de67-74cc-4120-a6da-5785f21e0db2
+		sourceColumn: location_key
+
+	column Borough
+		dataType: string
+		lineageTag: 1966e627-59af-4b7b-9772-93951f7ede10
+		sourceLineageTag: 46ecc632-edb7-4dc2-b4dd-613d3090afef
+		sourceColumn: Borough
+
+	column 'ZIP Code'
+		dataType: string
+		lineageTag: c58047ee-770e-4854-92c5-de6868c609e5
+		sourceLineageTag: 46e937c1-7426-4c91-9445-6a2774c7cac6
+		sourceColumn: ZIP Code
+
+	partition dim_location-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Location
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

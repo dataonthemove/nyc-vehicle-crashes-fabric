@@ -1,0 +1,83 @@
+table dim_date
+	lineageTag: b2f440b7-085c-44ef-aa5a-91306ef7a6b0
+	sourceLineageTag: ccd3e92f-9da3-4a70-af10-9bb3c9b33dc7
+
+	column date_key
+		dataType: int64
+		lineageTag: 28a320f7-6619-47c3-8732-34fc2fcc866d
+		sourceLineageTag: 5cfebd5d-ce23-4c87-9583-b26e4d830909
+		sourceColumn: date_key
+
+	/// Calendar date. Date-table key column, so time-intelligence measures (YoY, MoM) resolve.
+	column Date
+		dataType: dateTime
+		lineageTag: 3313f602-769e-4e46-9ad5-04a9c1be5a60
+		sourceLineageTag: 5e4c6c61-ffe4-4517-baba-9ade8138f74d
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		lineageTag: 60c967e5-eca4-4c61-838d-be6a5821556b
+		sourceLineageTag: cc1c2ac0-e1bd-4af1-8432-83e25585443a
+		sourceColumn: Year
+
+	column Quarter
+		dataType: int64
+		lineageTag: 1b0f50e6-9f56-49b3-a61f-ba6c218b6a09
+		sourceLineageTag: cd403c55-55bc-480d-b4ad-5d4427d60e8e
+		sourceColumn: Quarter
+
+	column Month
+		dataType: string
+		lineageTag: 9b601ec9-5bf1-4417-8a8e-2d585534f816
+		sourceLineageTag: 7d5daab3-02bc-49e3-b6c2-fe4b05a52832
+		sourceColumn: Month
+
+	column 'Day of Month'
+		dataType: int64
+		lineageTag: 1fee569d-b937-4610-b5a0-e70488bb81cb
+		sourceLineageTag: d967badd-c748-4a3d-a6c7-f38cea6e3faf
+		sourceColumn: Day of Month
+
+	column 'Day of Week Number'
+		dataType: int64
+		lineageTag: d07c12df-a465-4a4d-aa7a-7b02d117a9d6
+		sourceLineageTag: f73ddd96-c5d2-4c52-a18a-b3c9876315be
+		sourceColumn: Day of Week Number
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: 8857e441-76d5-4424-b9e3-b76f84cdf394
+		sourceLineageTag: afeb37df-22d6-4091-b899-0d86fef269b2
+		sourceColumn: Day of Week
+
+	column 'Is Weekend'
+		dataType: boolean
+		lineageTag: 595e3e3b-ed25-4ac9-a3aa-d05ecc227eb1
+		sourceLineageTag: bdef0774-61ea-499b-a12b-043612dab08a
+		sourceColumn: Is Weekend
+
+	column 'Month Number'
+		dataType: int64
+		lineageTag: ab076dd7-8b73-469c-ad92-206a5a4dab2c
+		sourceLineageTag: 0065130d-ceda-469a-ac30-ee3bbc11b204
+		sourceColumn: Month Number
+
+	partition dim_date-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Date
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

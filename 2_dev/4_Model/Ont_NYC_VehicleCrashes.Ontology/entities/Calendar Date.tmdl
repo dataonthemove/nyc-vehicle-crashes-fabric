@@ -1,0 +1,77 @@
+/// One calendar day. Extends beyond the dates that have crashes.
+entity 'Calendar Date'
+	lineageTag: ac63e00e-49cb-46d4-ac22-e4ac1ad9b6a1
+	backingTable: dim_date
+	keyProperty: date_key
+
+	/// Warehouse key.
+	property date_key
+		dataType: int64
+		lineageTag: 4cb22675-f071-4ae8-998e-1ab3ab7a01d5
+
+		backingConfiguration
+			valueColumn: dim_date.date_key
+
+	property Date
+		dataType: dateTime
+		lineageTag: 8fff9dbd-283b-44ba-a0b0-bead9ad64728
+
+		backingConfiguration
+			valueColumn: dim_date.Date
+
+	property Year
+		dataType: int64
+		lineageTag: a5191eea-b5da-4dc6-beed-8a239f2aec87
+
+		backingConfiguration
+			valueColumn: dim_date.Year
+
+	property Quarter
+		dataType: int64
+		lineageTag: 91d0d522-73fe-469b-85ef-5230ceb733f3
+
+		backingConfiguration
+			valueColumn: dim_date.Quarter
+
+	property Month
+		dataType: string
+		lineageTag: 41dedb41-ef5f-463b-b92b-d86bfeeee874
+
+		backingConfiguration
+			valueColumn: dim_date.Month
+
+	property 'Day of Month'
+		dataType: int64
+		lineageTag: 87b5286f-24aa-4682-b49d-be356ff31f30
+
+		backingConfiguration
+			valueColumn: dim_date.'Day of Month'
+
+	property 'Day of Week Number'
+		dataType: int64
+		lineageTag: 794f604f-9e76-4342-90bb-6d8caeef5ef5
+
+		backingConfiguration
+			valueColumn: dim_date.'Day of Week Number'
+
+	property 'Day of Week'
+		dataType: string
+		lineageTag: 2f62f68d-cf1d-4c1e-9910-3af2dee9787e
+
+		backingConfiguration
+			valueColumn: dim_date.'Day of Week'
+
+	property 'Is Weekend'
+		dataType: boolean
+		lineageTag: 06850382-ffcd-4000-a0be-53c0389dfa4b
+
+		backingConfiguration
+			valueColumn: dim_date.'Is Weekend'
+
+	property 'Month Number'
+		dataType: int64
+		lineageTag: bb45a005-6662-48ce-bb76-a27240bd0c00
+
+		backingConfiguration
+			valueColumn: dim_date.'Month Number'
+

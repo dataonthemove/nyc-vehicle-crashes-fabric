@@ -1,0 +1,46 @@
+table dim_driver
+	lineageTag: f8696743-40c1-46c9-8379-25e08f3db515
+	sourceLineageTag: 4ca4e9e3-3553-43d9-971f-878ef5f110f7
+
+	column driver_key
+		dataType: int64
+		lineageTag: 7df4f4d1-8622-4d58-81c2-2662492b6ab2
+		sourceLineageTag: a605d1bd-f6b8-41c7-bab2-ce94ebb2f5f4
+		sourceColumn: driver_key
+
+	column 'Driver Sex'
+		dataType: string
+		lineageTag: 08a6376b-d86f-4940-ac7f-7e32c8934289
+		sourceLineageTag: e0156377-5eb0-46b8-bfd0-e9f59c96e8fc
+		sourceColumn: Driver Sex
+
+	column 'Driver License Status'
+		dataType: string
+		lineageTag: 18f5d9d3-4494-4e21-af6b-26ba009f8801
+		sourceLineageTag: 36a66109-85e5-477b-aec7-95c79b9e0688
+		sourceColumn: Driver License Status
+
+	column 'Driver License Jurisdiction'
+		dataType: string
+		lineageTag: de02f17f-93b6-40c3-a421-234ff6da3ca7
+		sourceLineageTag: 0aded577-b8b9-4ade-aa35-7c124fa7735f
+		sourceColumn: Driver License Jurisdiction
+
+	partition dim_driver-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Driver
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

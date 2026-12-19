@@ -201,6 +201,24 @@ table fact_crashes
 		sourceLineageTag: 3339bffb-8912-4677-b46b-54345f151492
 		sourceColumn: Longitude
 
+	column date_key
+		dataType: int64
+		lineageTag: aa0a6c5b-72ba-44c8-b148-fe5a990cb277
+		sourceLineageTag: 3964d7a5-dcff-4964-84d3-1e2f39847e52
+		sourceColumn: date_key
+
+	column location_key
+		dataType: int64
+		lineageTag: fdc3affa-c1f9-4e84-9f5c-2bdaf890be8d
+		sourceLineageTag: 0fcdae4a-b700-4ad6-a67b-74759ca0a1f6
+		sourceColumn: location_key
+
+	column factor_group_key
+		dataType: int64
+		lineageTag: 8bd007a5-786b-4f2e-a1b0-c905270659bb
+		sourceLineageTag: 2f69b89b-6956-4b51-9c2a-c241a91da41e
+		sourceColumn: factor_group_key
+
 	partition fact_crashes-partition = entity
 		mode: directQuery
 		source

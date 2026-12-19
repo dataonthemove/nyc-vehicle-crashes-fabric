@@ -1,0 +1,121 @@
+table fact_persons
+	lineageTag: 89dc4d94-d669-432a-85de-483dae3492ff
+	sourceLineageTag: ddcad6ca-fcd3-4c8c-b6ff-c1ea920aa761
+
+	/// Number of person records in Fact Crash Persons, all Person Roles including Registrants, Witnesses and Owners. Source: person records (the source of the recorded injured persons figures). 2016 break: before 2016 the table holds only injured and killed people, so this is not comparable across 2016.
+	measure 'Person Records' = EXTERNALMEASURE("Person Records", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Volume
+		lineageTag: 1cb29024-63a0-4016-8b56-77e9b5520993
+		sourceLineageTag: 09d5aea3-307f-4bc7-aa1d-d222333ebfdb
+
+	/// People actually involved in a crash: person records excluding the Registrant, Witness, Owner, Notified Person and Policy Holder roles. Blank roles are kept: they are the pre-2016 injured and killed people, recorded before roles were. Source: person records (the source of the recorded injured persons figures). 2016 break: before 2016 the table holds only injured and killed people, so this is not comparable across 2016.
+	measure 'Persons Involved' = EXTERNALMEASURE("Persons Involved", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Volume
+		lineageTag: 971a5cc7-4b0e-4be4-9b54-c73cf5d740ac
+		sourceLineageTag: 81dee933-a68d-4391-83ed-65189ea90833
+
+	/// Injured people counted from person records (Is Injured). From recorded injured persons, not the reported injury counts on the crash record (Total Persons Injured), which differ. Sliceable by person attributes.
+	measure 'Injured Persons (Person-Level)' = EXTERNALMEASURE("Injured Persons (Person-Level)", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Recorded Casualties
+		lineageTag: ac11de24-ef9b-481b-b091-30be0870af73
+		sourceLineageTag: 72c3cfe2-6a11-459f-8a7e-67421a27c7b4
+
+	/// Killed people counted from person records (Is Killed). From recorded injured persons, not the reported injury counts on the crash record (Total Persons Killed), which differ. Sliceable by person attributes.
+	measure 'Killed Persons (Person-Level)' = EXTERNALMEASURE("Killed Persons (Person-Level)", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Recorded Casualties
+		lineageTag: 9aca5e19-7109-4b3b-8ca6-84144cfc2ddc
+		sourceLineageTag: 29592085-c379-4917-b13b-042a65032d94
+
+	/// Average Person Age over person records with a known age (blank ages are ignored), all Person Roles. Source: person records (the source of the recorded injured persons figures). 2016 break: before 2016 the table holds only injured and killed people, so this is not comparable across 2016.
+	measure 'Average Age' = EXTERNALMEASURE("Average Age", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Demographics
+		lineageTag: 69d91a90-cabd-4099-9494-8064633687b4
+		sourceLineageTag: 9156fb3b-1be2-4234-9aae-af0656a820b6
+
+	/// Average Person Age of killed people (Is Killed) with a known age. From recorded injured persons.
+	measure 'Average Age of Killed' = EXTERNALMEASURE("Average Age of Killed", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Demographics
+		lineageTag: fdc526ae-ee04-43a7-a8c7-ab452eda1476
+		sourceLineageTag: 1ed7cc10-3157-4a50-a459-4ea813a3ad3b
+
+	/// Injured or killed people with a known Person Age below 18. Blank ages are excluded (DAX treats BLANK < 18 as true). From recorded injured persons.
+	measure 'Child Casualties (<18)' = EXTERNALMEASURE("Child Casualties (<18)", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Demographics
+		lineageTag: 64ca1c22-5c99-4064-9f6f-b08d2e8dc491
+		sourceLineageTag: 49727dba-30b3-4a61-b3bb-836f7e47e7cf
+
+	/// Share of people ejected or partially ejected. Denominator: person records with a known ejection status (Ejected, Partially Ejected, Not Ejected, Trapped); blank, Unknown and Does Not Apply are excluded. Source: person records (the source of the recorded injured persons figures). 2016 break: before 2016 the table holds only injured and killed people, so this is not comparable across 2016.
+	measure 'Ejection Rate %' = EXTERNALMEASURE("Ejection Rate %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Rates
+		lineageTag: 44fb0f00-75da-43e1-a15c-92c0470788bd
+		sourceLineageTag: 63424894-3520-4e1c-9248-8b66e0f3140b
+
+	/// Share of people involved who were killed. Numerator Killed Persons (Person-Level), denominator Persons Involved. Source: person records (the source of the recorded injured persons figures). 2016 break: before 2016 the table holds only injured and killed people, so this is not comparable across 2016.
+	measure 'Person Fatality Rate %' = EXTERNALMEASURE("Person Fatality Rate %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Rates
+		lineageTag: 291a7ae8-b82e-4723-9fac-5a4b4fd21f54
+		sourceLineageTag: 3a4d76a0-f7f8-424a-a891-499a93e34cf6
+
+	column fact_person_id
+		dataType: int64
+		lineageTag: 90bbe48f-a180-475e-9c83-787add87ccf2
+		sourceLineageTag: dfec960c-6f9d-45d6-a57b-b016e5a4a324
+		sourceColumn: fact_person_id
+
+	column person_key
+		dataType: int64
+		lineageTag: 1211da29-989a-4d49-a0cb-9c4326bdc6ab
+		sourceLineageTag: 3fe004bb-3d44-496d-9097-fc3234e12e77
+		sourceColumn: person_key
+
+	column 'Person Age'
+		dataType: int64
+		lineageTag: f571c487-a556-4717-8827-7216c92431ca
+		sourceLineageTag: 459bee3b-933a-4497-924c-076ec9a384e7
+		sourceColumn: Person Age
+
+	column 'Is Injured'
+		dataType: boolean
+		lineageTag: 1396e3a0-cddb-4cf1-9656-c0b3b6f7193f
+		sourceLineageTag: c51acfe0-10a2-4425-8dfb-eff5bfd5265c
+		sourceColumn: Is Injured
+
+	column 'Is Killed'
+		dataType: boolean
+		lineageTag: 29105f1c-4d65-4335-a22f-0c45e6fc2968
+		sourceLineageTag: 817ceabf-5644-4a8d-b8ca-be59b221145e
+		sourceColumn: Is Killed
+
+	column collision_id
+		dataType: int64
+		lineageTag: 65bf2944-0a74-4b54-82a6-f711e5c77aec
+		sourceLineageTag: 4e29d3a7-9e19-41e5-8eb3-f931ef3be977
+		sourceColumn: collision_id
+
+	partition fact_persons-partition = entity
+		mode: directQuery
+		source
+			entityName: Fact Crash Persons
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

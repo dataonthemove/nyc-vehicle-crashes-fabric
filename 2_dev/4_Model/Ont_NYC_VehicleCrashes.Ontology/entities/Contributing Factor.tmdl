@@ -1,0 +1,21 @@
+/// A cause code recorded against a crash. A crash may have several.
+entity 'Contributing Factor'
+	lineageTag: 0a83f329-6d9c-4508-9717-605b45c08888
+	backingTable: dim_contributing_factor
+	keyProperty: factor_key
+
+	/// Warehouse key.
+	property factor_key
+		dataType: int64
+		lineageTag: 9b632ae2-fbdb-409a-8036-cb91afa47db9
+
+		backingConfiguration
+			valueColumn: dim_contributing_factor.factor_key
+
+	property 'Contributing Factor'
+		dataType: string
+		lineageTag: 38df27a7-5862-4cf7-8f88-55f92488658c
+
+		backingConfiguration
+			valueColumn: dim_contributing_factor.'Contributing Factor'
+

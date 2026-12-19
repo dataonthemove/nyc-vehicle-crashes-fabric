@@ -1,0 +1,38 @@
+/// One person recorded on one crash, including non-involved roles such as witnesses and registrants. The same human in two crashes is two Person records. Before 2016 only injured and killed people were recorded.
+entity Person
+	lineageTag: e6140311-bdb6-40d5-9f4c-f52aaa21d43d
+	backingTable: fact_persons
+	keyProperty: fact_person_id
+
+	/// Warehouse key.
+	property fact_person_id
+		dataType: int64
+		lineageTag: 449dc131-dac8-4569-862c-1bead949ae1c
+
+		backingConfiguration
+			valueColumn: fact_persons.fact_person_id
+
+	/// Age as reported. Contains implausible values.
+	property 'Person Age'
+		dataType: int64
+		lineageTag: ef7f47f9-ed00-4240-9b8e-bf91114ec27b
+
+		backingConfiguration
+			valueColumn: fact_persons.'Person Age'
+
+	/// Injured, from the person's own record. Can disagree with the reported injury counts on the crash.
+	property 'Is Injured'
+		dataType: boolean
+		lineageTag: de0c1a86-7052-4210-a2de-5b66c644b3d6
+
+		backingConfiguration
+			valueColumn: fact_persons.'Is Injured'
+
+	/// Killed, from the person's own record. Can disagree with the reported injury counts on the crash.
+	property 'Is Killed'
+		dataType: boolean
+		lineageTag: fedc1d21-f1a6-4e1b-b8f7-22bd4ef32820
+
+		backingConfiguration
+			valueColumn: fact_persons.'Is Killed'
+

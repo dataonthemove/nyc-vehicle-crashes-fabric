@@ -2,11 +2,28 @@ model Model
 
 ref table fact_crashes
 ref table fact_crash_vehicle
+ref table fact_persons
 ref table dim_vehicle
+ref table dim_vehicle_circumstance
+ref table dim_driver
+ref table dim_person
+ref table dim_location
+ref table dim_date
+ref table dim_factor_group
+ref table dim_contributing_factor
+ref table bridge_crash_factor
 
 ref entity Crash
 ref entity Vehicle
 ref entity 'Vehicle Description'
+ref entity 'Vehicle Circumstance'
+ref entity 'Driver Description'
+ref entity Person
+ref entity 'Person Description'
+ref entity Location
+ref entity 'Calendar Date'
+ref entity 'Factor Group'
+ref entity 'Contributing Factor'
 
 ref namespace default
 

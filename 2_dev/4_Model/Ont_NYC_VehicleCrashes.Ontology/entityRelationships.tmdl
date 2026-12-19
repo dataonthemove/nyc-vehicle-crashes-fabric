@@ -16,3 +16,78 @@ entityRelationship 'Vehicle Described By Vehicle Description'
 	backingConfiguration
 		relationship: rel_vehicle_profile
 
+/// The crash happened on this day.
+entityRelationship 'Crash Occurred On Calendar Date'
+	lineageTag: 25df23a5-e615-40a4-9604-db79f0ce0df9
+	fromEntity: Crash
+	toEntity: 'Calendar Date'
+
+	backingConfiguration
+		relationship: rel_crash_date
+
+/// The crash happened in this area.
+entityRelationship 'Crash Occurred At Location'
+	lineageTag: ebcf8df2-9fff-4b3d-860b-afb6e9f7b7d7
+	fromEntity: Crash
+	toEntity: Location
+
+	backingConfiguration
+		relationship: rel_crash_location
+
+/// The set of contributing factors recorded for the crash.
+entityRelationship 'Crash Attributed To Factor Group'
+	lineageTag: 7c811ed3-84a4-47ca-93c9-c254a9aaba6d
+	fromEntity: Crash
+	toEntity: 'Factor Group'
+
+	backingConfiguration
+		relationship: rel_crash_factor_group
+
+/// The driver's attributes, from the vehicle record.
+entityRelationship 'Vehicle Driven By Driver Description'
+	lineageTag: 1951808a-daf3-4a3e-a97b-5d3bac0aa2bf
+	fromEntity: Vehicle
+	toEntity: 'Driver Description'
+
+	backingConfiguration
+		relationship: rel_vehicle_driver
+
+/// What the vehicle was doing and what happened to it.
+entityRelationship 'Vehicle Had Vehicle Circumstance'
+	lineageTag: 9741c467-6fd6-4129-afdc-3a4573cac453
+	fromEntity: Vehicle
+	toEntity: 'Vehicle Circumstance'
+
+	backingConfiguration
+		relationship: rel_vehicle_circumstance
+
+/// The person is recorded on this crash, whether involved or only a witness or registrant.
+entityRelationship 'Person Recorded On Crash'
+	lineageTag: 0d8596e4-78a6-4e77-988b-3aba66e68243
+	fromEntity: Person
+	toEntity: Crash
+
+	backingConfiguration
+		relationship: rel_person_crash
+
+/// The person's attributes.
+entityRelationship 'Person Described By Person Description'
+	lineageTag: b30c1990-bfa9-4cb2-9131-7d02441c3c64
+	fromEntity: Person
+	toEntity: 'Person Description'
+
+	backingConfiguration
+		relationship: rel_person_profile
+
+/// The factor group includes this contributing factor. Many to many: a group has one or more factors, and a factor appears in many groups.
+entityRelationship 'Factor Group Includes Contributing Factor'
+	lineageTag: 8a456628-3eac-485b-8df8-383e8d45fdd5
+	fromEntity: 'Factor Group'
+	toEntity: 'Contributing Factor'
+
+	backingConfiguration
+		type: table
+		table: bridge_crash_factor
+		fromRelationship: rel_bridge_factor_group
+		toRelationship: rel_bridge_factor
+

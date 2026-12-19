@@ -1,0 +1,85 @@
+/// One distinct combination of person attributes, shared by every Person record that matches it. It does not identify an individual.
+entity 'Person Description'
+	lineageTag: e01d292e-a94d-42a0-8f16-c23abe46ce17
+	backingTable: dim_person
+	keyProperty: person_key
+
+	/// Warehouse key.
+	property person_key
+		dataType: int64
+		lineageTag: c4aca9e1-7631-437d-af61-47b1d861b8b9
+
+		backingConfiguration
+			valueColumn: dim_person.person_key
+
+	property 'Person Type'
+		dataType: string
+		lineageTag: 407c4614-2d0a-4bf7-8504-29153925b8dc
+
+		backingConfiguration
+			valueColumn: dim_person.'Person Type'
+
+	property 'Person Sex'
+		dataType: string
+		lineageTag: c2ffcc48-20f1-4b78-af25-5d7e27e898a8
+
+		backingConfiguration
+			valueColumn: dim_person.'Person Sex'
+
+	property Ejection
+		dataType: string
+		lineageTag: 35b13788-811e-411e-84ce-bd96c066ad17
+
+		backingConfiguration
+			valueColumn: dim_person.Ejection
+
+	property 'Emotional Status'
+		dataType: string
+		lineageTag: 24254037-2afb-460d-8ac1-45ac3b32f53d
+
+		backingConfiguration
+			valueColumn: dim_person.'Emotional Status'
+
+	property 'Bodily Injury'
+		dataType: string
+		lineageTag: 28be3393-b37e-46a1-b61e-ecef2e297e32
+
+		backingConfiguration
+			valueColumn: dim_person.'Bodily Injury'
+
+	property 'Position in Vehicle'
+		dataType: string
+		lineageTag: c237545b-c5a6-4a85-b08c-7b5a62f478ca
+
+		backingConfiguration
+			valueColumn: dim_person.'Position in Vehicle'
+
+	property 'Safety Equipment'
+		dataType: string
+		lineageTag: 9c8e451b-4d69-42fb-9374-368cfd093a92
+
+		backingConfiguration
+			valueColumn: dim_person.'Safety Equipment'
+
+	property 'Pedestrian Location'
+		dataType: string
+		lineageTag: e41a7003-acc9-474c-a59b-632b30eba65b
+
+		backingConfiguration
+			valueColumn: dim_person.'Pedestrian Location'
+
+	property 'Pedestrian Action'
+		dataType: string
+		lineageTag: 52e4c2df-29e6-4fec-a913-0a4f2ffbb3b5
+
+		backingConfiguration
+			valueColumn: dim_person.'Pedestrian Action'
+
+	/// Role in the crash as reported. Includes non-involved roles such as Registrant, Witness and Owner.
+	property 'Person Role'
+		dataType: string
+		lineageTag: dd7fac89-6af7-4040-8531-4197537c05de
+
+		backingConfiguration
+			valueColumn: dim_person.'Person Role'
+

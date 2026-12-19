@@ -6,3 +6,39 @@ relationship rel_vehicle_profile
 	fromColumn: fact_crash_vehicle.vehicle_key
 	toColumn: dim_vehicle.vehicle_key
 
+relationship rel_crash_date
+	fromColumn: fact_crashes.date_key
+	toColumn: dim_date.date_key
+
+relationship rel_crash_location
+	fromColumn: fact_crashes.location_key
+	toColumn: dim_location.location_key
+
+relationship rel_crash_factor_group
+	fromColumn: fact_crashes.factor_group_key
+	toColumn: dim_factor_group.factor_group_key
+
+relationship rel_bridge_factor_group
+	fromColumn: bridge_crash_factor.factor_group_key
+	toColumn: dim_factor_group.factor_group_key
+
+relationship rel_bridge_factor
+	fromColumn: bridge_crash_factor.factor_key
+	toColumn: dim_contributing_factor.factor_key
+
+relationship rel_vehicle_driver
+	fromColumn: fact_crash_vehicle.driver_key
+	toColumn: dim_driver.driver_key
+
+relationship rel_vehicle_circumstance
+	fromColumn: fact_crash_vehicle.vehicle_circumstance_key
+	toColumn: dim_vehicle_circumstance.vehicle_circumstance_key
+
+relationship rel_person_crash
+	fromColumn: fact_persons.collision_id
+	toColumn: fact_crashes.collision_id
+
+relationship rel_person_profile
+	fromColumn: fact_persons.person_key
+	toColumn: dim_person.person_key
+

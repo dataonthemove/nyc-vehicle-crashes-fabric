@@ -1,0 +1,35 @@
+/// One distinct combination of driver attributes from the vehicle record. It does not identify an individual and is not linked to Person.
+entity 'Driver Description'
+	lineageTag: 3e095cc3-7fd2-401c-9df2-b54947266f10
+	backingTable: dim_driver
+	keyProperty: driver_key
+
+	/// Warehouse key.
+	property driver_key
+		dataType: int64
+		lineageTag: 392ddcf7-60ec-4835-936b-11ad5c3be0f2
+
+		backingConfiguration
+			valueColumn: dim_driver.driver_key
+
+	property 'Driver Sex'
+		dataType: string
+		lineageTag: 72068fce-b073-414d-bed0-0cb68ac47906
+
+		backingConfiguration
+			valueColumn: dim_driver.'Driver Sex'
+
+	property 'Driver License Status'
+		dataType: string
+		lineageTag: 5e17ced4-08f4-4bec-a463-46d192aa7001
+
+		backingConfiguration
+			valueColumn: dim_driver.'Driver License Status'
+
+	property 'Driver License Jurisdiction'
+		dataType: string
+		lineageTag: fb1e83b1-abef-418d-adcd-7b5483bb4452
+
+		backingConfiguration
+			valueColumn: dim_driver.'Driver License Jurisdiction'
+

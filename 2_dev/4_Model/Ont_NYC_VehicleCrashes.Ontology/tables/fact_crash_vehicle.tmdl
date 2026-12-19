@@ -82,6 +82,18 @@ table fact_crash_vehicle
 		sourceLineageTag: c67f1a2b-3b4c-46d2-bc43-f0c1d9507a0f
 		sourceColumn: collision_id
 
+	column vehicle_circumstance_key
+		dataType: int64
+		lineageTag: 3cd43369-ea05-486b-a367-3c74c494ff64
+		sourceLineageTag: 0af7ff52-5747-4cbe-8e74-6cfb81d7247e
+		sourceColumn: vehicle_circumstance_key
+
+	column driver_key
+		dataType: int64
+		lineageTag: 999801fc-c400-4265-9d21-3b6af0314d80
+		sourceLineageTag: 3de53fed-0a08-4b1c-a890-ced16a46ed0b
+		sourceColumn: driver_key
+
 	partition fact_crash_vehicle-partition = entity
 		mode: directQuery
 		source

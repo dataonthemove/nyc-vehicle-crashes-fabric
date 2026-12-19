@@ -1,0 +1,40 @@
+table bridge_crash_factor
+	lineageTag: 6f5474d0-597e-4834-834b-097abd595767
+	sourceLineageTag: 23ef7794-e7f0-4aa3-980d-787842751f72
+
+	column bridge_id
+		dataType: int64
+		lineageTag: 10b30af4-3864-42b4-ab5c-a86a70238fe2
+		sourceLineageTag: af0960d8-2bd6-4f49-aba5-457b78762f38
+		sourceColumn: bridge_id
+
+	column factor_group_key
+		dataType: int64
+		lineageTag: d539be83-56d6-47cc-8728-dc6719d0f589
+		sourceLineageTag: 196402ca-af37-4f52-a0f3-ae9cda23cdc5
+		sourceColumn: factor_group_key
+
+	column factor_key
+		dataType: int64
+		lineageTag: d1499eb5-03bf-444e-9ae7-e822133f786b
+		sourceLineageTag: 13948a6f-de1d-4ef5-9c72-675593ce3cf3
+		sourceColumn: factor_key
+
+	partition bridge_crash_factor-partition = entity
+		mode: directQuery
+		source
+			entityName: bridge_crash_factor
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

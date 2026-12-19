@@ -1,0 +1,28 @@
+/// Area where a crash occurred: borough and ZIP code. Coordinates are on Crash.
+entity Location
+	lineageTag: 17fa8405-9ca7-4aa4-a613-45d75e3bf20f
+	backingTable: dim_location
+	keyProperty: location_key
+
+	/// Warehouse key.
+	property location_key
+		dataType: int64
+		lineageTag: 71f0ec91-9ad2-42e6-b076-663e36f9aa15
+
+		backingConfiguration
+			valueColumn: dim_location.location_key
+
+	property Borough
+		dataType: string
+		lineageTag: af260b0d-1f76-4c26-841d-13d2537a879d
+
+		backingConfiguration
+			valueColumn: dim_location.Borough
+
+	property 'ZIP Code'
+		dataType: string
+		lineageTag: bf438ca7-255f-4f0a-900e-36f580a6bfd8
+
+		backingConfiguration
+			valueColumn: dim_location.'ZIP Code'
+

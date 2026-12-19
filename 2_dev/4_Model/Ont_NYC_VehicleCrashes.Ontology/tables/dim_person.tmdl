@@ -1,0 +1,88 @@
+table dim_person
+	lineageTag: 70cc111c-e2c7-4ce2-aedd-cfe107e986b4
+	sourceLineageTag: e93fae93-f1c0-4d81-9742-9b96aa8a4515
+
+	column person_key
+		dataType: int64
+		lineageTag: 9609bd43-46fc-4031-a96d-2d919a46127c
+		sourceLineageTag: 3f766911-ae41-40e4-bb1b-8c842018e57c
+		sourceColumn: person_key
+
+	column 'Person Type'
+		dataType: string
+		lineageTag: 52a3b74c-61fe-49e0-a233-f66c6ccf6009
+		sourceLineageTag: 95d43359-297a-45ca-a263-6ae06a68fb0a
+		sourceColumn: Person Type
+
+	column 'Person Sex'
+		dataType: string
+		lineageTag: 4bc74802-cbbe-4241-b25f-a908d90d048f
+		sourceLineageTag: 1de99b43-10fa-4df0-af30-1cad62d54741
+		sourceColumn: Person Sex
+
+	column Ejection
+		dataType: string
+		lineageTag: f28a46b9-05f4-4002-9431-27ec84ee12a7
+		sourceLineageTag: 481cc78f-3a32-48aa-8834-1fecfe51395d
+		sourceColumn: Ejection
+
+	column 'Emotional Status'
+		dataType: string
+		lineageTag: 30bf4cea-ea8c-4443-aa28-e43e8f46535f
+		sourceLineageTag: 9b1757cd-82a7-407e-8026-4368da29ffd7
+		sourceColumn: Emotional Status
+
+	column 'Bodily Injury'
+		dataType: string
+		lineageTag: 81adc97f-3342-4693-881b-108542b689de
+		sourceLineageTag: 80d33de1-af4d-4431-978e-db34ea29f850
+		sourceColumn: Bodily Injury
+
+	column 'Position in Vehicle'
+		dataType: string
+		lineageTag: 3d829e15-b6c3-441d-82ce-6b146de061d8
+		sourceLineageTag: 0993ac99-6b99-45dc-8b65-767d96a1e8ea
+		sourceColumn: Position in Vehicle
+
+	column 'Safety Equipment'
+		dataType: string
+		lineageTag: 773666dd-c229-4271-b82c-4ba9a817a7a8
+		sourceLineageTag: 7f3abbda-4ac7-436d-b1f7-8b4b95b95ab4
+		sourceColumn: Safety Equipment
+
+	column 'Pedestrian Location'
+		dataType: string
+		lineageTag: d9348f4c-20a1-4665-840b-2abf721b23d5
+		sourceLineageTag: 8f1d74b5-2780-41b7-b0fc-6b7850fe700f
+		sourceColumn: Pedestrian Location
+
+	column 'Pedestrian Action'
+		dataType: string
+		lineageTag: b50a63de-07f2-440c-a405-9956ff9e42d9
+		sourceLineageTag: 83f3c204-843e-4292-b0ba-8e10f3025bee
+		sourceColumn: Pedestrian Action
+
+	column 'Person Role'
+		dataType: string
+		lineageTag: 764d8605-3942-44bb-8803-31788d8239bd
+		sourceLineageTag: 45d6b6ca-90ef-4872-a3dc-627297e761be
+		sourceColumn: Person Role
+
+	partition dim_person-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Person
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

@@ -1,0 +1,34 @@
+table dim_contributing_factor
+	lineageTag: fa8c3686-74de-4074-b628-f38d2ff527c0
+	sourceLineageTag: ee63080d-12ac-440c-ac21-4b6140fa5d4b
+
+	column factor_key
+		dataType: int64
+		lineageTag: b943e855-3f93-419f-8047-ea057f6c6e4b
+		sourceLineageTag: be20da5a-1747-491c-9ddc-f0bf0e21b476
+		sourceColumn: factor_key
+
+	column 'Contributing Factor'
+		dataType: string
+		lineageTag: 3503aae3-5409-4485-9da7-d73089dfcca2
+		sourceLineageTag: 9f7a072c-b5db-4fab-8d23-4d602fde8619
+		sourceColumn: Contributing Factor
+
+	partition dim_contributing_factor-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Contributing Factor
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

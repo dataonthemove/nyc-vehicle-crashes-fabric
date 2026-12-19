@@ -1,0 +1,52 @@
+table dim_vehicle_circumstance
+	lineageTag: 876cbd59-a74b-4317-91c9-532fc763ee52
+	sourceLineageTag: 3f52ff57-eb0f-469c-bd09-b593ac101b95
+
+	column vehicle_circumstance_key
+		dataType: int64
+		lineageTag: ca873354-78f9-474e-887d-21b3ed895edc
+		sourceLineageTag: 393774e8-592c-4bca-9614-87f7662b4829
+		sourceColumn: vehicle_circumstance_key
+
+	column 'Pre-Crash Action'
+		dataType: string
+		lineageTag: 49ffb265-1ad8-4a19-9be5-4d7f62e3224b
+		sourceLineageTag: f6634c7a-d968-4e13-918d-4fc48cca14b8
+		sourceColumn: Pre-Crash Action
+
+	column 'Point of Impact'
+		dataType: string
+		lineageTag: 8604d7f4-3364-4678-9fc1-3f78f2284d3c
+		sourceLineageTag: f3e9597b-c183-4ba1-b1af-657368bd17a0
+		sourceColumn: Point of Impact
+
+	column 'Vehicle Damage'
+		dataType: string
+		lineageTag: 43516c81-2454-446a-9d5f-b568c3dc7afe
+		sourceLineageTag: 8bf198b1-4998-43fc-8166-1397b30cde51
+		sourceColumn: Vehicle Damage
+
+	column 'Travel Direction'
+		dataType: string
+		lineageTag: 35259727-6b9c-4c86-ab36-163b3b9d0941
+		sourceLineageTag: 28dc6fd6-90fa-4a8d-8d5d-70e784a1d4bb
+		sourceColumn: Travel Direction
+
+	partition dim_vehicle_circumstance-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Vehicle Circumstance
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

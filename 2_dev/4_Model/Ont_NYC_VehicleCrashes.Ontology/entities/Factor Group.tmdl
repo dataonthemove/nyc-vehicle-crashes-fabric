@@ -1,0 +1,14 @@
+/// The distinct set of contributing factors recorded against a crash. Connects Crash to its Contributing Factors.
+entity 'Factor Group'
+	lineageTag: 2b9b82ad-9b6f-43b8-b0aa-1512233b2999
+	backingTable: dim_factor_group
+	keyProperty: factor_group_key
+
+	/// Warehouse key.
+	property factor_group_key
+		dataType: int64
+		lineageTag: d5146fc2-5bcc-4fe5-9e66-ddaeb3cb19d4
+
+		backingConfiguration
+			valueColumn: dim_factor_group.factor_group_key
+

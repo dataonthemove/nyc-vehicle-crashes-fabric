@@ -1,0 +1,42 @@
+/// What a vehicle was doing and what happened to it in one crash.
+entity 'Vehicle Circumstance'
+	lineageTag: 474c380d-baab-4d1e-aa52-12f1eb22fa15
+	backingTable: dim_vehicle_circumstance
+	keyProperty: vehicle_circumstance_key
+
+	/// Warehouse key.
+	property vehicle_circumstance_key
+		dataType: int64
+		lineageTag: 9b61af00-83d5-4249-a8f5-95f54bbca34f
+
+		backingConfiguration
+			valueColumn: dim_vehicle_circumstance.vehicle_circumstance_key
+
+	property 'Pre-Crash Action'
+		dataType: string
+		lineageTag: bc655c81-a322-43ac-a8f3-ce52d47fc5d7
+
+		backingConfiguration
+			valueColumn: dim_vehicle_circumstance.'Pre-Crash Action'
+
+	property 'Point of Impact'
+		dataType: string
+		lineageTag: 4925b0a2-c610-4b0f-8e0c-4aea6a62dfdb
+
+		backingConfiguration
+			valueColumn: dim_vehicle_circumstance.'Point of Impact'
+
+	property 'Vehicle Damage'
+		dataType: string
+		lineageTag: 0b1ea482-e05c-4bcb-a077-707e451b7ed9
+
+		backingConfiguration
+			valueColumn: dim_vehicle_circumstance.'Vehicle Damage'
+
+	property 'Travel Direction'
+		dataType: string
+		lineageTag: d6ac7bec-f706-443f-9124-9e7dad888581
+
+		backingConfiguration
+			valueColumn: dim_vehicle_circumstance.'Travel Direction'
+

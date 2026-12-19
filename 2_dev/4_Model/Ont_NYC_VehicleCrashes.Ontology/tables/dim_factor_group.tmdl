@@ -1,0 +1,28 @@
+table dim_factor_group
+	lineageTag: 938b85be-6fc7-4684-8b93-2c30c6a90dcb
+	sourceLineageTag: 254bf10b-4724-4866-bb16-cddd0e21f5b1
+
+	column factor_group_key
+		dataType: int64
+		lineageTag: d53775b2-b44d-499a-8bde-9693401099f3
+		sourceLineageTag: 409d77b0-ac21-47d9-9181-3e9f5e1c8a78
+		sourceColumn: factor_group_key
+
+	partition dim_factor_group-partition = entity
+		mode: directQuery
+		source
+			entityName: dim_factor_group
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+
