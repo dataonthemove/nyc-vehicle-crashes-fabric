@@ -2,8 +2,8 @@ model Model
 
 ref table fact_crashes
 ref table fact_crash_vehicle
-ref table fact_persons
 ref table dim_vehicle
+ref table fact_persons
 ref table dim_vehicle_circumstance
 ref table dim_driver
 ref table dim_person
