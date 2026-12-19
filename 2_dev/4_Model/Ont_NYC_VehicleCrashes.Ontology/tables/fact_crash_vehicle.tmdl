@@ -1,0 +1,102 @@
+table fact_crash_vehicle
+	lineageTag: 93d52a80-e22d-519e-982d-065f58b02df2
+	sourceLineageTag: b8540bca-cde8-408b-ac4f-0a67761442f5
+
+	/// Number of vehicle records in Fact Crash Vehicles: one row per vehicle in a crash. Source: vehicle records.
+	measure 'Vehicles Involved' = EXTERNALMEASURE("Vehicles Involved", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Volume
+		lineageTag: 9a662c87-1be0-5d2a-8eb8-16bbbb8f949b
+		sourceLineageTag: b30a2f8f-7efd-4477-9279-a5fece7caaab
+
+	/// Vehicles per crash: Vehicles Involved divided by Total Crashes. Source: vehicle records over crash records. BLANK whenever Dim Vehicle, Dim Driver or Dim Vehicle Circumstance is cross-filtered, because those filter only the numerator: line-to-header filtering is unsupported (ADR-0005).
+	measure 'Avg Vehicles per Crash' = EXTERNALMEASURE("Avg Vehicles per Crash", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Volume
+		lineageTag: 591cc017-d3e0-580f-820e-76a4846156cc
+		sourceLineageTag: 383e387c-5d4c-4696-9589-7cc7c2b60b34
+
+	/// Sum of Vehicle Occupants. Values above 100 are loaded as NULL by the ETL; BLANK means unreported, not 0. Source: vehicle records. 2016 break: before 2016 occupants are almost never reported, so this is not comparable across 2016.
+	measure 'Total Occupants' = EXTERNALMEASURE("Total Occupants", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Occupancy
+		lineageTag: 40371af0-f2fe-5da9-b21d-3db1a82feaa1
+		sourceLineageTag: cc3b746d-c4a2-4cbe-ad88-3ba54625570b
+
+	/// Vehicles with a reported Vehicle Occupants value (not BLANK). The denominator of Avg Occupants per Vehicle. Source: vehicle records. 2016 break: before 2016 occupants are almost never reported, so this is not comparable across 2016.
+	measure 'Vehicles with Occupant Data' = EXTERNALMEASURE("Vehicles with Occupant Data", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Occupancy
+		lineageTag: 3bb2d8de-56a5-58dc-8131-63eb13cbcf9a
+		sourceLineageTag: 77ca29fe-e389-43a0-a009-a3511cca3d01
+
+	/// Average occupants per vehicle. Denominator: Vehicles with Occupant Data only; vehicles with unreported occupants are excluded rather than counted as 0. Read it with Occupant Data Coverage %. Source: vehicle records. 2016 break: before 2016 occupants are almost never reported, so this is not comparable across 2016.
+	measure 'Avg Occupants per Vehicle' = EXTERNALMEASURE("Avg Occupants per Vehicle", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Occupancy
+		lineageTag: 09a3a7c1-5373-542c-b243-755058b2b803
+		sourceLineageTag: 588e3533-701f-4ea6-a84a-9b564cf913bc
+
+	/// Share of vehicles with a reported Vehicle Occupants value: Vehicles with Occupant Data divided by Vehicles Involved. Source: vehicle records. 2016 break: before 2016 occupants are almost never reported, so this is not comparable across 2016.
+	measure 'Occupant Data Coverage %' = EXTERNALMEASURE("Occupant Data Coverage %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Occupancy
+		lineageTag: 1e375081-67f3-5b35-834f-f378e459cf7f
+		sourceLineageTag: 25844671-2651-4726-b593-041fe14002e2
+
+	/// Average of crash Year minus Vehicle Model Year, over vehicles with a known Vehicle Model Year (blank model years are excluded). Source: vehicle records.
+	measure 'Avg Vehicle Age at Crash' = EXTERNALMEASURE("Avg Vehicle Age at Crash", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Vehicle & Driver
+		lineageTag: e51a992d-b1b3-5d0e-952c-8c72aa09f177
+		sourceLineageTag: f2231706-84bd-46d6-afd3-3adcb23984f3
+
+	/// Share of vehicles whose driver was Unlicensed. Denominator: vehicles with a known Driver License Status (Licensed, Unlicensed, Permit); blank and the abbreviated codes (VAL, SUS, REVOKE and others) are excluded. Source: vehicle records. 2016 break: before 2016 license status is almost never reported, so this is not comparable across 2016.
+	measure 'Unlicensed Driver %' = EXTERNALMEASURE("Unlicensed Driver %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Vehicle & Driver
+		lineageTag: 3a803e2b-f3c3-5de9-a451-b4eb092bc10b
+		sourceLineageTag: aeb94e21-0a26-4428-b69a-7ee4ee47f08c
+
+	column fact_crash_vehicle_id
+		dataType: int64
+		lineageTag: efe3c1d4-fca3-582a-9233-a2f241020fc9
+		sourceLineageTag: a9e8cce1-8754-4cc1-9fed-c7e4b78e8720
+		sourceColumn: fact_crash_vehicle_id
+
+	column vehicle_key
+		dataType: int64
+		lineageTag: 53eba742-039d-505e-b603-4e7cff12a039
+		sourceLineageTag: 42dfc810-ba53-4163-882b-dca49a787914
+		sourceColumn: vehicle_key
+
+	column 'Vehicle Occupants'
+		dataType: int64
+		lineageTag: d9d15341-55b2-5999-a36b-6958cfcfe5ed
+		sourceLineageTag: cc43c4c4-e5d3-48df-a0aa-9aa8472ab6cf
+		sourceColumn: vehicle_occupants
+
+	column collision_id
+		dataType: int64
+		lineageTag: 0020dbee-8627-505f-98fc-a057046655fb
+		sourceLineageTag: c67f1a2b-3b4c-46d2-bc43-f0c1d9507a0f
+		sourceColumn: collision_id
+
+	partition fact_crash_vehicle-partition = entity
+		mode: directQuery
+		source
+			entityName: Fact Crash Vehicles
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

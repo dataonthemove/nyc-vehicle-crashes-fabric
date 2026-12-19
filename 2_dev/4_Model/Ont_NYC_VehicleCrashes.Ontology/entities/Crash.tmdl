@@ -1,0 +1,94 @@
+/// One reported collision event. NYC Open Data calls it a collision; this project says crash.
+entity Crash
+	lineageTag: 4ca0e14b-0f0c-5885-9685-a7b3b849aa15
+	backingTable: fact_crashes
+	keyProperty: collision_id
+
+	/// Source-system identifier of the crash (NYC Open Data collision id).
+	property collision_id
+		dataType: int64
+		lineageTag: ebea71cc-f9c7-5b07-ab79-5428b82470d2
+
+		backingConfiguration
+			valueColumn: fact_crashes.collision_id
+
+	/// Persons injured in the crash, from the reported injury counts on the crash record.
+	property 'Persons Injured'
+		dataType: int64
+		lineageTag: 3270b3fc-0ca3-5356-af0f-f0531e6b6e10
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Persons Injured'
+
+	/// Persons killed in the crash, from the reported injury counts on the crash record.
+	property 'Persons Killed'
+		dataType: int64
+		lineageTag: a5e2d6b4-4d5d-56e2-aad8-059aca100774
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Persons Killed'
+
+	/// Pedestrians injured in the crash, from the reported injury counts on the crash record.
+	property 'Pedestrians Injured'
+		dataType: int64
+		lineageTag: 3586495e-6b4e-51eb-bf34-d1cc566ada0a
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Pedestrians Injured'
+
+	/// Pedestrians killed in the crash, from the reported injury counts on the crash record.
+	property 'Pedestrians Killed'
+		dataType: int64
+		lineageTag: b421e492-027a-5892-8fed-09227fe87268
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Pedestrians Killed'
+
+	/// Cyclists injured in the crash, from the reported injury counts on the crash record.
+	property 'Cyclists Injured'
+		dataType: int64
+		lineageTag: 8af33d0d-ffa3-5a00-b779-01009cacbf53
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Cyclists Injured'
+
+	/// Cyclists killed in the crash, from the reported injury counts on the crash record.
+	property 'Cyclists Killed'
+		dataType: int64
+		lineageTag: ec411010-6696-5e86-af8a-c6fbef3d7c33
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Cyclists Killed'
+
+	/// Motorists injured in the crash, from the reported injury counts on the crash record.
+	property 'Motorists Injured'
+		dataType: int64
+		lineageTag: 48318462-fcd4-5075-8811-3970d6ddf0eb
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Motorists Injured'
+
+	/// Motorists killed in the crash, from the reported injury counts on the crash record.
+	property 'Motorists Killed'
+		dataType: int64
+		lineageTag: 9098e984-a5a0-5bec-a637-36db34b9ca77
+
+		backingConfiguration
+			valueColumn: fact_crashes.'Motorists Killed'
+
+	/// Latitude of the crash. Blank or 0 when the crash was not geocoded.
+	property Latitude
+		dataType: double
+		lineageTag: e4f7bac9-f61a-5553-875f-a65c36a5499f
+
+		backingConfiguration
+			valueColumn: fact_crashes.Latitude
+
+	/// Longitude of the crash. Blank or 0 when the crash was not geocoded.
+	property Longitude
+		dataType: double
+		lineageTag: 7a579b17-868f-55e0-a0e8-d691edc23cc7
+
+		backingConfiguration
+			valueColumn: fact_crashes.Longitude
+

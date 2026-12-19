@@ -1,0 +1,11 @@
+model Model
+
+ref table fact_crashes
+ref table fact_crash_vehicle
+ref table dim_vehicle
+
+ref entity Crash
+ref entity Vehicle
+
+ref namespace default
+

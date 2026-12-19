@@ -1,0 +1,52 @@
+table dim_vehicle
+	lineageTag: 840bb9ad-ac03-5fb9-8921-7724b252a374
+	sourceLineageTag: eda5f63e-0465-4dea-8983-2376d1930588
+
+	column vehicle_key
+		dataType: int64
+		lineageTag: 9811f5f5-f92d-5994-a634-b4370c61f4dc
+		sourceLineageTag: aa6600db-5b84-462a-85aa-62b9a85aba57
+		sourceColumn: vehicle_key
+
+	column 'Vehicle Type'
+		dataType: string
+		lineageTag: 9973a889-e0fa-55be-8c34-57d74f298a7c
+		sourceLineageTag: be4bd1f5-3953-4a00-ae0d-a26577e88ede
+		sourceColumn: vehicle_type
+
+	column 'Vehicle Make'
+		dataType: string
+		lineageTag: 2c916779-5a0b-5a2c-a9a3-47a6f1cd8c9f
+		sourceLineageTag: 5ed5047b-83cb-45a4-b433-c67ea036c4ff
+		sourceColumn: vehicle_make
+
+	column 'Vehicle Model Year'
+		dataType: int64
+		lineageTag: 2ddd1d8c-f629-5f1b-a4b3-7f6faf629326
+		sourceLineageTag: 3f52aca1-d2d2-4168-881e-d561064f9817
+		sourceColumn: vehicle_year
+
+	column 'Registration State'
+		dataType: string
+		lineageTag: 6142b0b5-d8ec-54f5-bed1-dcda493cf4f3
+		sourceLineageTag: 9dd9a03e-0be0-4e82-b979-03682f81630d
+		sourceColumn: state_registration
+
+	partition dim_vehicle-partition = entity
+		mode: directQuery
+		source
+			entityName: Dim Vehicle
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

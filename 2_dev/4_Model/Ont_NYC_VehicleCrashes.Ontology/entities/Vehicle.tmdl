@@ -1,0 +1,58 @@
+/// One vehicle involved in one crash. The same physical vehicle in two crashes is two Vehicle records.
+entity Vehicle
+	lineageTag: ff649190-01a0-5f39-a18d-73dd898de14f
+	backingTable: fact_crash_vehicle
+	keyProperty: fact_crash_vehicle_id
+
+	/// Warehouse identifier of the vehicle record.
+	property fact_crash_vehicle_id
+		dataType: int64
+		lineageTag: 3b9e92c8-26c2-5c2c-bc73-aa732b4c4c56
+
+		backingConfiguration
+			valueColumn: fact_crash_vehicle.fact_crash_vehicle_id
+
+	/// People in the vehicle. Blank means unreported, not 0. Almost unreported before 2016.
+	property 'Vehicle Occupants'
+		dataType: int64
+		lineageTag: e827dcd8-d833-5f9c-a363-fdc4df94967f
+
+		backingConfiguration
+			valueColumn: fact_crash_vehicle.'Vehicle Occupants'
+
+	/// Type of vehicle as reported.
+	property 'Vehicle Type'
+		dataType: string
+		lineageTag: 73f81071-3fe1-562c-a953-cd53988552f2
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Vehicle Type'
+
+	/// Make of vehicle as reported.
+	property 'Vehicle Make'
+		dataType: string
+		lineageTag: 9f352975-d872-5258-b6d1-bddd3a376fa3
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Vehicle Make'
+
+	/// Model year as reported. Contains implausible values.
+	property 'Vehicle Model Year'
+		dataType: int64
+		lineageTag: 39fc027d-c3be-5dd3-b6db-e6d7eaf0f82f
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Vehicle Model Year'
+
+	/// State where the vehicle is registered.
+	property 'Registration State'
+		dataType: string
+		lineageTag: a4cb19c9-a137-527a-84db-eec43ece0af4
+
+		backingConfiguration
+			valueColumn: dim_vehicle.'Registration State'
+
+	additionalBackingTable
+		table: dim_vehicle
+		relationship: rel_vehicle_profile
+

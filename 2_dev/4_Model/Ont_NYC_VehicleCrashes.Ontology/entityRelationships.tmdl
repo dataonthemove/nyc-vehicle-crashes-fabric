@@ -1,0 +1,9 @@
+/// The vehicle was involved in this crash. A crash involves zero or more vehicles; each vehicle record belongs to one crash.
+entityRelationship 'Vehicle Involved In Crash'
+	lineageTag: c591fed6-5b10-5e80-aaee-142eab018f2b
+	fromEntity: Vehicle
+	toEntity: Crash
+
+	backingConfiguration
+		relationship: rel_vehicle_crash
+

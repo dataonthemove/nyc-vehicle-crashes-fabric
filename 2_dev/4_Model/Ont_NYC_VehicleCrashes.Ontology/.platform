@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "Ont_NYC_VehicleCrashes",
+    "description": "Pilot business ontology: Crash and Vehicle, bound to the NYC_VehicleCrashes_Semantic model."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2fe3c41d-bd5e-4acc-a1d9-51eaaaea6c4a"
+  }
+}

@@ -1,0 +1,227 @@
+table fact_crashes
+	lineageTag: 0809d411-936d-5792-947a-c2c4b85a9c54
+	sourceLineageTag: 4081c01e-bd87-4895-8a18-92d9cc1f76a0
+
+	/// Number of reported crashes (rows in Fact Crashes). Under a contributing-factor filter each crash counts once per factor it carries, so factor totals exceed the overall total.
+	measure 'Total Crashes' = EXTERNALMEASURE("Total Crashes", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Volume
+		lineageTag: df680785-cfc2-576c-be90-3c67a74acb62
+		sourceLineageTag: d1550a6c-9e99-46e1-922b-7b3d7cd3c4c4
+
+	/// Persons injured, from reported injury counts on the crash record (Persons Injured). Can differ from recorded injured persons on Fact Crash Persons.
+	measure 'Total Persons Injured' = EXTERNALMEASURE("Total Persons Injured", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: dee79ff6-d0c6-5bea-8180-48f1eb7ce550
+		sourceLineageTag: 6b347d20-c632-4d2b-ba16-8eeea026aa4a
+
+	/// Persons killed, from reported injury counts on the crash record (Persons Killed). Can differ from recorded injured persons on Fact Crash Persons, and misses deaths on crashes where Persons Killed is blank but the road-user counts are filled.
+	measure 'Total Persons Killed' = EXTERNALMEASURE("Total Persons Killed", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: 50870e86-fe30-5b2f-939c-d3c6a63c07ab
+		sourceLineageTag: 833a1a9d-b354-437c-863f-f3231cf7eeb2
+
+	/// Pedestrians injured, from reported injury counts on the crash record (Pedestrians Injured).
+	measure 'Total Pedestrians Injured' = EXTERNALMEASURE("Total Pedestrians Injured", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: f6272510-15d7-53b9-8985-caea5f137d14
+		sourceLineageTag: 18c40707-d99c-41de-bddc-58110da8496c
+
+	/// Pedestrians killed, from reported injury counts on the crash record (Pedestrians Killed).
+	measure 'Total Pedestrians Killed' = EXTERNALMEASURE("Total Pedestrians Killed", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: 9e600548-b677-5355-ad3f-75e9a142f79e
+		sourceLineageTag: dffe60d6-b031-492a-a4a6-cedeeabfceaa
+
+	/// Cyclists injured, from reported injury counts on the crash record (Cyclists Injured).
+	measure 'Total Cyclists Injured' = EXTERNALMEASURE("Total Cyclists Injured", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: c7908007-3ca2-5e8b-acd1-e510a62ad130
+		sourceLineageTag: 52e2e0cd-99e5-423e-acbb-e1bb446f4675
+
+	/// Cyclists killed, from reported injury counts on the crash record (Cyclists Killed).
+	measure 'Total Cyclists Killed' = EXTERNALMEASURE("Total Cyclists Killed", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: 02c41244-5250-5199-9daa-fae6814af152
+		sourceLineageTag: 30e8bfca-42b8-41dc-8057-b9304ef2cd15
+
+	/// Motorists injured, from reported injury counts on the crash record (Motorists Injured).
+	measure 'Total Motorists Injured' = EXTERNALMEASURE("Total Motorists Injured", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: 361f9ffe-4283-5eb8-bcce-19bfe7346216
+		sourceLineageTag: acad3e00-de0b-4c5b-9160-39ce4abee4ae
+
+	/// Motorists killed, from reported injury counts on the crash record (Motorists Killed).
+	measure 'Total Motorists Killed' = EXTERNALMEASURE("Total Motorists Killed", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Reported Casualties
+		lineageTag: 4e322748-d65f-52f2-84ed-477c18f12a95
+		sourceLineageTag: c56e07fa-f999-41d9-bf24-9cf3685312d5
+
+	/// Injury crashes: crashes with at least one reported injury (Persons Injured > 0), from reported injury counts. Counts each crash once however many people were hurt.
+	measure 'Injury Crashes' = EXTERNALMEASURE("Injury Crashes", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Severity
+		lineageTag: 83f88fc3-5dff-5cf9-9fd6-3e9ef32ab481
+		sourceLineageTag: c5f13d4c-1131-4b69-8235-43ac516e09b3
+
+	/// Fatal crashes: crashes with at least one reported death (Persons Killed > 0), from reported injury counts. Counts each crash once however many people died.
+	measure 'Fatal Crashes' = EXTERNALMEASURE("Fatal Crashes", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Severity
+		lineageTag: 24fdd0c6-771a-5085-b31b-63cb385eedcc
+		sourceLineageTag: 4e4f4b87-1f72-4ffa-8114-e9b34137954f
+
+	/// Share of crashes that are injury crashes. Numerator Injury Crashes, denominator Total Crashes; from reported injury counts.
+	measure 'Injury Crash Rate %' = EXTERNALMEASURE("Injury Crash Rate %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Severity
+		lineageTag: 3d29d2a0-020c-53e1-bebd-78708b698cca
+		sourceLineageTag: c052a7cf-7959-4a0c-8398-6d7c8ae9e1ed
+
+	/// Reported deaths per 1,000 crashes. Numerator Total Persons Killed, denominator Total Crashes; from reported injury counts.
+	measure 'Fatalities per 1,000 Crashes' = EXTERNALMEASURE("Fatalities per 1,000 Crashes", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Severity
+		lineageTag: 1b898464-95e5-5fed-9f42-8443797e0a22
+		sourceLineageTag: fe373c0e-d0d6-4566-84ca-bd08d8d6d6c9
+
+	/// Share of reported deaths that are pedestrians or cyclists (the Vision Zero metric). Numerator Total Pedestrians Killed + Total Cyclists Killed, denominator Total Persons Killed; from reported injury counts.
+	measure 'Vulnerable Road User Fatality %' = EXTERNALMEASURE("Vulnerable Road User Fatality %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Severity
+		lineageTag: 7eccbdda-19fb-5524-98b4-0de059ebc1c0
+		sourceLineageTag: 722d6a8c-744b-499d-9a76-1f107b4f78f6
+
+	/// Crashes per calendar day. Denominator is every calendar day in the current Dim Date selection that falls between First Data Date and Last Data Date, not only days with crashes, so partial periods and rare factors compare fairly.
+	measure 'Avg Daily Crashes' = EXTERNALMEASURE("Avg Daily Crashes", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0.00
+		displayFolder: _Measures\Time Intelligence
+		lineageTag: 010d7d8e-dcba-58f5-ba59-a10d68341258
+		sourceLineageTag: 4facf518-8f77-4476-9085-02146ab54681
+
+	/// Total Crashes for the same dates one year earlier, limited to dates up to Last Data Date so a partial current year is compared like-for-like. BLANK for periods starting after Last Data Date.
+	measure 'Crashes PY' = EXTERNALMEASURE("Crashes PY", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Time Intelligence
+		lineageTag: 030d6e27-1e43-5129-b07a-874840030a8e
+		sourceLineageTag: c9ac362f-95a8-4d32-b366-22de2fefc5fd
+
+	/// Year-on-year change in crashes: (Total Crashes - Crashes PY) / Crashes PY. Inherits the like-for-like day range of Crashes PY.
+	measure 'Crashes YoY %' = EXTERNALMEASURE("Crashes YoY %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Time Intelligence
+		lineageTag: 7254f860-17c6-5d02-b8de-f6d3e7ef35be
+		sourceLineageTag: d841574f-35de-4079-aa9b-cc8027fcb9ab
+
+	/// Crashes in the 12 months ending at the end of the current period, or at Last Data Date if that is earlier. BLANK for periods starting after Last Data Date.
+	measure 'Crashes Rolling 12M' = EXTERNALMEASURE("Crashes Rolling 12M", INTEGER, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: #,0
+		displayFolder: _Measures\Time Intelligence
+		lineageTag: 59f537fc-f1b6-5e43-8b70-b9fb68a1cb8c
+		sourceLineageTag: 18e269bc-3d49-452e-a3ca-caab05701f36
+
+	/// Share of crashes with coordinates (Latitude not blank and not 0). Denominator Total Crashes. Use to caption map visuals with their coverage.
+	measure 'Geocoded Crash %' = EXTERNALMEASURE("Geocoded Crash %", DOUBLE, "DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd")
+		formatString: 0.0%
+		displayFolder: _Measures\Data Quality
+		lineageTag: cb440c8d-b8cc-552f-946d-53741fa18973
+		sourceLineageTag: 01fcc540-ee38-458b-a78c-35d04b867685
+
+	column crash_id
+		dataType: int64
+		lineageTag: 576a2633-95cf-5c47-b008-144d1dded0a1
+		sourceLineageTag: 3031e051-e982-4dfb-8ae3-f394ce33ac41
+		sourceColumn: crash_id
+
+	column 'Persons Injured'
+		dataType: int64
+		lineageTag: 58fdb3d9-2b68-540d-9aac-d68a5285ddb3
+		sourceLineageTag: cfea6f52-0c11-45ca-bb82-34b9a84cb51d
+		sourceColumn: persons_injured
+
+	column 'Persons Killed'
+		dataType: int64
+		lineageTag: dec2569f-e075-5c6f-8f14-cb7dcc7fe90e
+		sourceLineageTag: a4573472-6cbe-43b1-9b29-0292bbf3c21d
+		sourceColumn: persons_killed
+
+	column 'Pedestrians Injured'
+		dataType: int64
+		lineageTag: 1d4a0cf8-c216-5096-b441-0cc6507ce3a5
+		sourceLineageTag: 77f3d9be-45be-4055-9d9a-c8c9ad3e9feb
+		sourceColumn: pedestrians_injured
+
+	column 'Pedestrians Killed'
+		dataType: int64
+		lineageTag: 7adcf3f4-2d73-52c0-afe3-adca5cbd9eec
+		sourceLineageTag: f550f788-d01b-45a4-b927-51cacbb2d2e8
+		sourceColumn: pedestrians_killed
+
+	column 'Cyclists Injured'
+		dataType: int64
+		lineageTag: 2a7da74d-d9b1-5a52-a2df-6598cbe3816b
+		sourceLineageTag: b054a65b-d998-4e50-8edf-838b6cb3ff58
+		sourceColumn: cyclists_injured
+
+	column 'Cyclists Killed'
+		dataType: int64
+		lineageTag: 53d072e2-13ae-551c-a9cf-a6c14cd9b44e
+		sourceLineageTag: f278f81b-f404-4f40-8534-80caaea719f3
+		sourceColumn: cyclists_killed
+
+	column 'Motorists Injured'
+		dataType: int64
+		lineageTag: f2f60277-40aa-5e37-b91f-f601fa966333
+		sourceLineageTag: 1bad8a9b-9be0-4013-a924-24e14947d823
+		sourceColumn: motorists_injured
+
+	column 'Motorists Killed'
+		dataType: int64
+		lineageTag: 83bd77e2-5e97-5bdd-ba72-2896a7e6d9f8
+		sourceLineageTag: 7fb2cef4-1840-44c7-b779-4f05163468c3
+		sourceColumn: motorists_killed
+
+	column collision_id
+		dataType: int64
+		lineageTag: ea885c75-afb7-58e5-8d45-298e06b6cbad
+		sourceLineageTag: d1588838-98f0-428b-a005-349b5b4e2224
+		sourceColumn: collision_id
+
+	column Latitude
+		dataType: double
+		lineageTag: 392c69a1-0b71-5aff-9e99-6f9bf2173752
+		sourceLineageTag: 0246ef0b-25b3-441c-b366-bd3dd4f4bff8
+		sourceColumn: latitude
+
+	column Longitude
+		dataType: double
+		lineageTag: 967cf84c-6ea1-5a88-945d-e68b1c605907
+		sourceLineageTag: 3339bffb-8912-4677-b46b-54345f151492
+		sourceColumn: longitude
+
+	partition fact_crashes-partition = entity
+		mode: directQuery
+		source
+			entityName: Fact Crashes
+			expressionSource: 'DirectQuery to AS - 73d1612d-023e-40bb-914b-fcd796620223/646ec529-eaaa-4d41-b3b0-a31c94355fdd'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = d10a4f55-532c-a5f0-4933-abbc168d9927
+
+		annotation ONT_ItemKind = SemanticModel
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T19:53:56.6602488+00:00
+

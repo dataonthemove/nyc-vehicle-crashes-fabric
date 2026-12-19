@@ -1,0 +1,8 @@
+relationship rel_vehicle_crash
+	fromColumn: fact_crash_vehicle.collision_id
+	toColumn: fact_crashes.collision_id
+
+relationship rel_vehicle_profile
+	fromColumn: fact_crash_vehicle.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
