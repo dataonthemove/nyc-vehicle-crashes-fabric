@@ -61,6 +61,23 @@ names, and so do the all-hidden tables `dim_factor_group` and `bridge_crash_fact
 | dim_factor_group | `dim_factor_group` | none; all columns are hidden |
 | bridge_crash_factor | `bridge_crash_factor` | none; all columns are hidden |
 
+## Ontology
+
+`Ont_NYC_VehicleCrashes` describes the business concepts and how they relate, on top of the semantic
+model. **Crash**, **Vehicle**, **Person**, **Contributing factor**, **Factor group** and **Vehicle
+circumstance** mean what they mean above. These entities need their own definition:
+
+| Entity | Model table | Meaning |
+|---|---|---|
+| **Vehicle Description** | Dim Vehicle | One combination of type, make, model year and registration state, shared by every matching **Vehicle** record. Not a physical vehicle. |
+| **Person Description** | Dim Person | One combination of person attributes, shared by every matching **Person** record. Not an individual. |
+| **Driver Description** | Dim Driver | One combination of driver sex, licence status and jurisdiction, from the vehicle record. Not an individual, and not linked to **Person**. |
+| **Location** | Dim Location | A borough and ZIP code area. Coordinates belong to **Crash**. |
+| **Calendar Date** | Dim Date | One calendar day, whether or not it has crashes. |
+
+Only **Crash** links to Calendar Date, Location and Factor Group; Vehicle and Person reach them
+through their crash.
+
 ## Pipeline
 
 | Term | Meaning |

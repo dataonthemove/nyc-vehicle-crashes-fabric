@@ -103,6 +103,22 @@ Model objects carry business names (Warehouse names in brackets); mapping in `CO
 - `Fact Crashes`[Latitude], [Longitude] → `None`, with `dataCategory` `Latitude` / `Longitude`.
 - A schema refresh resets all SummarizeBy to Sum — full re-fix required after any refresh.
 
+## Ontology (preview item)
+- One ontology, `Ont_NYC_VehicleCrashes`, authored **local-code-first** as TMDL in
+  `2_dev/4_Model/Ont_NYC_VehicleCrashes.Ontology/` → commit/push → Update All. Do not edit it in the
+  Fabric UI or use Generate Ontology, which only relabels the star schema.
+- It binds to the Dev semantic model, not the Warehouse. A column's `sourceColumn` is the **model's**
+  column name (`Motorists Killed`), never the Warehouse name (`motorists_killed`). Renaming a model
+  table, column or measure therefore means changing the ontology in the same commit.
+- One entity per fact and per dimension. Do not fold a dimension into a fact entity with
+  `additionalBackingTable`: its columns don't appear on the Instances tab. `bridge_crash_factor` is
+  never an entity; it backs the Factor Group to Contributing Factor relationship.
+- Every column in a backing table file surfaces as a property, so leave out columns nobody needs.
+- Never commit the companion items Fabric creates (graph model, eventhouse, KQL database, named
+  `Ont_NYC_VehicleCrashes_graph_*` / `_eh_*`).
+- If the Instances tab shows an old error after Update All, press Ctrl+F5, then refresh the graph
+  under Manage graph, before changing any files.
+
 ## MCP Constraints (ALWAYS apply)
 - **Git is the source of truth. MCP is run/read/validate only** — pipeline runs, Livy/Spark,
   `refresh_semantic_model`, validation DAX, job polling. Never author or alter item definitions via
