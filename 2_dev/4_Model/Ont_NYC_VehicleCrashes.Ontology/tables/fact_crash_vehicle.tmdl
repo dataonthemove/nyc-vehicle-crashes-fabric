@@ -74,7 +74,7 @@ table fact_crash_vehicle
 		dataType: int64
 		lineageTag: d9d15341-55b2-5999-a36b-6958cfcfe5ed
 		sourceLineageTag: cc43c4c4-e5d3-48df-a0aa-9aa8472ab6cf
-		sourceColumn: vehicle_occupants
+		sourceColumn: Vehicle Occupants
 
 	column collision_id
 		dataType: int64

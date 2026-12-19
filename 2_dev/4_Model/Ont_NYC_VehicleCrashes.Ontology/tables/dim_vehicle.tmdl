@@ -12,25 +12,25 @@ table dim_vehicle
 		dataType: string
 		lineageTag: 9973a889-e0fa-55be-8c34-57d74f298a7c
 		sourceLineageTag: be4bd1f5-3953-4a00-ae0d-a26577e88ede
-		sourceColumn: vehicle_type
+		sourceColumn: Vehicle Type
 
 	column 'Vehicle Make'
 		dataType: string
 		lineageTag: 2c916779-5a0b-5a2c-a9a3-47a6f1cd8c9f
 		sourceLineageTag: 5ed5047b-83cb-45a4-b433-c67ea036c4ff
-		sourceColumn: vehicle_make
+		sourceColumn: Vehicle Make
 
 	column 'Vehicle Model Year'
 		dataType: int64
 		lineageTag: 2ddd1d8c-f629-5f1b-a4b3-7f6faf629326
 		sourceLineageTag: 3f52aca1-d2d2-4168-881e-d561064f9817
-		sourceColumn: vehicle_year
+		sourceColumn: Vehicle Model Year
 
 	column 'Registration State'
 		dataType: string
 		lineageTag: 6142b0b5-d8ec-54f5-bed1-dcda493cf4f3
 		sourceLineageTag: 9dd9a03e-0be0-4e82-b979-03682f81630d
-		sourceColumn: state_registration
+		sourceColumn: Registration State
 
 	partition dim_vehicle-partition = entity
 		mode: directQuery

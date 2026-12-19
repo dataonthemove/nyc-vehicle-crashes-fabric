@@ -135,59 +135,53 @@ table fact_crashes
 		lineageTag: cb440c8d-b8cc-552f-946d-53741fa18973
 		sourceLineageTag: 01fcc540-ee38-458b-a78c-35d04b867685
 
-	column crash_id
-		dataType: int64
-		lineageTag: 576a2633-95cf-5c47-b008-144d1dded0a1
-		sourceLineageTag: 3031e051-e982-4dfb-8ae3-f394ce33ac41
-		sourceColumn: crash_id
-
 	column 'Persons Injured'
 		dataType: int64
 		lineageTag: 58fdb3d9-2b68-540d-9aac-d68a5285ddb3
 		sourceLineageTag: cfea6f52-0c11-45ca-bb82-34b9a84cb51d
-		sourceColumn: persons_injured
+		sourceColumn: Persons Injured
 
 	column 'Persons Killed'
 		dataType: int64
 		lineageTag: dec2569f-e075-5c6f-8f14-cb7dcc7fe90e
 		sourceLineageTag: a4573472-6cbe-43b1-9b29-0292bbf3c21d
-		sourceColumn: persons_killed
+		sourceColumn: Persons Killed
 
 	column 'Pedestrians Injured'
 		dataType: int64
 		lineageTag: 1d4a0cf8-c216-5096-b441-0cc6507ce3a5
 		sourceLineageTag: 77f3d9be-45be-4055-9d9a-c8c9ad3e9feb
-		sourceColumn: pedestrians_injured
+		sourceColumn: Pedestrians Injured
 
 	column 'Pedestrians Killed'
 		dataType: int64
 		lineageTag: 7adcf3f4-2d73-52c0-afe3-adca5cbd9eec
 		sourceLineageTag: f550f788-d01b-45a4-b927-51cacbb2d2e8
-		sourceColumn: pedestrians_killed
+		sourceColumn: Pedestrians Killed
 
 	column 'Cyclists Injured'
 		dataType: int64
 		lineageTag: 2a7da74d-d9b1-5a52-a2df-6598cbe3816b
 		sourceLineageTag: b054a65b-d998-4e50-8edf-838b6cb3ff58
-		sourceColumn: cyclists_injured
+		sourceColumn: Cyclists Injured
 
 	column 'Cyclists Killed'
 		dataType: int64
 		lineageTag: 53d072e2-13ae-551c-a9cf-a6c14cd9b44e
 		sourceLineageTag: f278f81b-f404-4f40-8534-80caaea719f3
-		sourceColumn: cyclists_killed
+		sourceColumn: Cyclists Killed
 
 	column 'Motorists Injured'
 		dataType: int64
 		lineageTag: f2f60277-40aa-5e37-b91f-f601fa966333
 		sourceLineageTag: 1bad8a9b-9be0-4013-a924-24e14947d823
-		sourceColumn: motorists_injured
+		sourceColumn: Motorists Injured
 
 	column 'Motorists Killed'
 		dataType: int64
 		lineageTag: 83bd77e2-5e97-5bdd-ba72-2896a7e6d9f8
 		sourceLineageTag: 7fb2cef4-1840-44c7-b779-4f05163468c3
-		sourceColumn: motorists_killed
+		sourceColumn: Motorists Killed
 
 	column collision_id
 		dataType: int64
@@ -199,13 +193,13 @@ table fact_crashes
 		dataType: double
 		lineageTag: 392c69a1-0b71-5aff-9e99-6f9bf2173752
 		sourceLineageTag: 0246ef0b-25b3-441c-b366-bd3dd4f4bff8
-		sourceColumn: latitude
+		sourceColumn: Latitude
 
 	column Longitude
 		dataType: double
 		lineageTag: 967cf84c-6ea1-5a88-945d-e68b1c605907
 		sourceLineageTag: 3339bffb-8912-4677-b46b-54345f151492
-		sourceColumn: longitude
+		sourceColumn: Longitude
 
 	partition fact_crashes-partition = entity
 		mode: directQuery
